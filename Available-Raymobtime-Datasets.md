@@ -1,4 +1,3 @@
-# Available Raymobtime Datasets
 
 | Dataset name | 3D scenario | Frequency | Number of receivers and type |  Sampling interval (time between scenes) | Number of episodes | Number of scenes per episode |
 |  ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
