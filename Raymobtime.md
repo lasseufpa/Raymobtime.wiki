@@ -1,0 +1,109 @@
+# Methodology
+
+In order to create realistic datasets it was adopted a simulation methodology that uses a traffic simulator and RT in mmWave communications[1]. The 3D scenario is export from Cadmapper[2] database, and import to Wirelles InSite[3]. The traffic simulation is made using SUMO[4], creating a equivalent simulation exported from cadmapper, for this it's used the database avaliable in OpenStreetMaps [5].
+
+After generated the base scenarios files, and write their path in file "config.py", the process of simulation is made by the flowchart
+
+
+![5GM data generation process](https://github.com/lasseufpa/Raymobtime/blob/master/documentation/flowchart.png)
+
+
+The placement procedure of the objects(vehicles or pedestrians) in simulations files, it’s organized in episodes and scenes, as shown in Figure 2, where the episodes was made by scenes. The scenes have a configurable sampling interval, to give the momentum of mobility, and the episodes have a bigger time between them, so there will be larger changes in simulation, and will have more diversity in the environment, the episodes don’t have a direct relation between each other. After the placement, the simulation runs.
+
+![scenes and episodes organization](https://github.com/lasseufpa/Raymobtime/blob/master/documentation/scenes_and_episodes.png)
+
+The positions of the receivers only change between the scenes/episodes, in mobile-type simulations. In fixed-type simulations, only the objects positions change.
+
+# Structure of the Raymobtime datasets
+
+| Archive type | Archive format	| Order of path parameters |
+|---|---|---|
+| HDF5 | 4D structure<br>[number of scenes, number of TX RX pairs, maximum number of rays (paths), number of storage path parameters] | 1. Received power (dBm)<br>2. Time of arrival (seconds)<br>3. Elevation angle of departure (degrees)<br>4. Azimuth angle of departure (degrees)<br>5. Elevation angle of arrival (degrees)<br>6. Azimuth angle of arrival (degrees)<br>7. Flag ‘1’ for a line of sight ray, and ‘0’ for non line of sight<br>8. Ray phase (degrees) |
+
+# Available datasets
+
+| Dataset name | 3D scenario | Frequency | Number of receivers and type |  Sampling interval (time between scenes) | Number of episodes | Number of scenes per episode | Number of valid channels |
+|  ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| s000  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 5 ms | 200 | 10 | 41K |
+| s001  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 5 ms | 200 | 10 | 20K |
+| s002 | Rosslyn | 2.8; 60 GHz | 10 Fixed | 3 s | 1800 | 1 | 18K |
+| s003  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 1 ms | 200 | 10 | 20K |
+| s004  | Rosslyn | 60 GHz | 10 Mobile | 1 sec | 5000 | 1 | 40K |
+| s005  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 10 ms | 125 | 80 | 100 |
+| s006  | Rosslyn | 28; 60 GHz | 10 Fixed | 1 ms | 200 | 10 | 20K |
+| s007  | Beijing | 60 GHz | 10 Mobile| 1 s | 50 | 40 | 20K |
+
+Fixed receivers are placed on top of buildings or mounted on buildings’ walls; they do not have mobility.
+
+Mobile receivers were placed on top of vehicles that are moving around the scene. Eventually, there will be invalid channels because those receivers lost connection with the fixed transmitter.
+
+# Position of fixed receivers
+
+![Rosslyn](https://github.com/lasseufpa/Raymobtime/blob/master/documentation/rosslyn.png)
+
+![Beijing](https://github.com/lasseufpa/Raymobtime/blob/master/documentation/beijing.PNG)
+
+# Characteristics of simulations
+
+Sumo Rosslyn:Max vehicles speed 17.8 m/s
+Car aceleration:3 m/s²
+Bus aceleration:2 m/s²
+Truck aceleration: 2 m/s²
+
+
+S001: 
+2.8GHz/5GHz
+Insite version: 3.2
+Max number of rays: 100
+Difuse scatering: No
+
+S002:
+2.8GHz/60GHz
+Insite version: 3.2
+Max number of rays: 100
+Difuse scatering: 2.8GHz-No / 60GHz-Yes
+
+S003:
+2.8GHz/5GHz
+Insite version: 3.2
+Max number of rays: 100
+Difuse scatering: No
+
+S004:
+2.8GHz/5GHz
+Insite version: 3.2
+Max number of rays: 25
+Difuse scatering: No
+
+S005:
+2.8GHz/5GHz
+Insite version: 3.3
+Max number of rays: 100
+Difuse scatering: No
+
+S006:
+2.8GHz/60GHz
+Insite version: 3.3
+Max number of rays: 100
+Difuse scatering: 2.8GHz-No / 60GHz-Yes
+
+S007:
+60GHz
+Insite version: 3.3
+Max number of rays: 100
+Difuse scatering: Yes
+
+
+
+# References
+
+
+1. Oliveira, A., Dias, M. Trindade, I. Klautau, A. "Ray-Tracing 5G Channels from Scenarios with Mobility Control of Vehicles and Pedestrians." XXXVII Simpósio brasileiro de telecomunicações e processamento de sinais. SBRT, 2019.
+
+2. BRANDON, Liu. Cadmapper: Transform data to CAD files. [S. l.], 2013. Available: https://cadmapper.com/. Accessed on: 8 nov. 2019.
+
+3. REMCOM. Wireless InSite: Electromagnetic Simulation Software. [S. l.], 2019. Available: https://www.remcom.com/. 
+
+4. Daniel Krajzewicz, Jakob Erdmann, Michael Behrisch, and Laura Bieker. Recent Development and Applications of SUMO - Simulation of Urban MObility. International Journal On Advances in Systems and Measurements, 5 (3&4):128-138, December 2012.
+
+5. OPENSTREETMAPS: Open source world map. [S. l.], 2004. Available: https://www.openstreetmap.org/.  Accessed on: 08/11/2019
