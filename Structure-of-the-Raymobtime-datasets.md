@@ -1,3 +1,0 @@
-| Archive type | Archive format	| Order of path parameters |
-|---|---|---|
-| HDF5 | 4D structure<br>[number of scenes, number of TX RX pairs, maximum number of rays (paths), number of storage path parameters] | 1. Received power (dBm)<br>2. Time of arrival (seconds)<br>3. Elevation angle of departure (degrees)<br>4. Azimuth angle of departure (degrees)<br>5. Elevation angle of arrival (degrees)<br>6. Azimuth angle of arrival (degrees)<br>7. Flag ‘1’ for a line of sight ray, and ‘0’ for non line of sight<br>8. Ray phase (degrees) |
