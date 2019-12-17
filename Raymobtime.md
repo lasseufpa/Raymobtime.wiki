@@ -31,7 +31,7 @@ The positions of the receivers only change between the scenes/episodes, in mobil
 | s004  | Rosslyn | 60 GHz | 10 Mobile | 1 sec | 5000 | 1 | 40K |
 | s005  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 10 ms | 125 | 80 | 100 |
 | s006  | Rosslyn | 28; 60 GHz | 10 Fixed | 1 ms | 200 | 10 | 20K |
-| s007  | Beijing | 60 GHz | 10 Mobile| 1 s | 50 | 40 | 20K |
+| s007  | Beijing | 2.8; 60 GHz | 10 Mobile| 1 s | 50 | 40 | 20K |
 
 Fixed receivers are placed on top of buildings or mounted on buildings’ walls; they do not have mobility.
 
