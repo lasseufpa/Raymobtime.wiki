@@ -29,7 +29,7 @@ The positions of the receivers only change between the scenes/episodes, in mobil
 | s002 | Rosslyn | 2.8; 60 GHz | 10 Fixed | 3 s | 1800 | 1 | 18K |
 | s003  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 1 ms | 200 | 10 | 20K |
 | s004  | Rosslyn | 60 GHz | 10 Mobile | 1 sec | 5000 | 1 | 35K |
-| s005  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 10 ms | 125 | 80 | 100 |
+| s005  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 10 ms | 125 | 80 | 100K |
 | s006  | Rosslyn | 28; 60 GHz | 10 Fixed | 1 ms | 200 | 10 | 20K |
 | s007  | Beijing | 2.8; 60 GHz | 10 Mobile| 1 s | 50 | 40 | 15K |
 
