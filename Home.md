@@ -6,3 +6,7 @@ Raymobtime is a collection of ray-tracing datasets for wireless communications. 
 ### In order to use the Raymobtime datasets/codes or any (modified) part of them, please cite this paper:
 
 A. Klautau, P. Batista, N. Gonzalez-Prelcic, Y. Wang and R. W. Heath, [“5G MIMO Data for Machine Learning: Application to Beam-Selection using Deep Learning”](https://ieeexplore.ieee.org/document/8503086) in 2018 Information Theory and Applications Workshop (ITA).
+
+### In order to use the Raymobtime LIDAR datasets/codes or any (modified) part of them, please cite this paper:
+
+A. Klautau, N. González-Prelcic and R. W. Heath, “LIDAR Data for Deep Learning-Based mmWave Beam-Selection” in IEEE Wireless Communications Letters.
