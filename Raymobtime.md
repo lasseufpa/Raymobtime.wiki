@@ -46,9 +46,20 @@ Mobile receivers were placed on top of vehicles that are moving around the scene
 # Characteristics of simulations
 
 Sumo Rosslyn:Max vehicles speed 17.8 m/s
-Car aceleration:3 m/s²
-Bus aceleration:2 m/s²
-Truck aceleration: 2 m/s²
+Car acceleration:3 m/s²
+Car deceleration:4.5 m/s²
+Bus acceleration:2 m/s²
+Bus deceleration:4 m/s²
+Truck acceleration: 2 m/s²
+Truck deceleration:4 m/s²
+
+Sumo Beijing:Max vehicles speed 17.8 m/s
+Car acceleration:3 m/s²
+Car deceleration:4.5 m/s²
+Bus acceleration:3 m/s²
+Bus deceleration:4 m/s²
+Truck acceleration: 2.5 m/s²
+Truck deceleration:4 m/s²
 
 
 S001: 
