@@ -20,7 +20,7 @@ The positions of the receivers only change between the scenes/episodes, in mobil
 |---|---|---|
 | HDF5 | 4D structure<br>[number of scenes, number of TX RX pairs, maximum number of rays (paths), number of storage path parameters] | 1. Received power (dBm)<br>2. Time of arrival (seconds)<br>3. Elevation angle of departure (degrees)<br>4. Azimuth angle of departure (degrees)<br>5. Elevation angle of arrival (degrees)<br>6. Azimuth angle of arrival (degrees)<br>7. Flag ‘1’ for a line of sight ray, and ‘0’ for non line of sight<br>8. Ray phase (degrees) |
 
-# Available datasets
+# Available Only Ray-Traicing datasets
 
 | Dataset name | 3D scenario | Frequency | Number of receivers and type |  Sampling interval (time between scenes) | Number of episodes | Number of scenes per episode | Number of valid channels |
 |  ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
@@ -32,6 +32,12 @@ The positions of the receivers only change between the scenes/episodes, in mobil
 | s005  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 10 ms | 125 | 80 | 100K |
 | s006  | Rosslyn | 28; 60 GHz | 10 Fixed | 1 ms | 200 | 10 | 20K |
 | s007  | Beijing | 2.8; 60 GHz | 10 Mobile| 1 s | 50 | 40 | 15K |
+
+# Available Ray-Traicing with LIDAR datasets
+
+| Dataset name | 3D scenario | Frequency | Number of receivers and type |  Sampling interval (time between scenes) | Number of episodes | Number of scenes per episode | Number of valid channels |
+|  ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| s008  | Rosslyn | 60GHz | 10 mobile | 0.1 s | 2085 | 1 | 20K |
 
 Fixed receivers are placed on top of buildings or mounted on buildings’ walls; they do not have mobility.
 
@@ -103,6 +109,13 @@ S007:
 Insite version: 3.3
 Max number of rays: 100
 Difuse scatering: Yes
+
+s008:
+60GHz
+Insite version: 3.2
+Max number of rays: 100
+Difuse scatering: Yes
+Lidar data: Yes
 
 
 
