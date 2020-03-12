@@ -24,7 +24,7 @@ The positions of the receivers only change between the scenes/episodes, in mobil
 
 | Dataset name | 3D scenario | Frequency | Number of receivers and type |  Sampling interval (time between scenes) | Number of episodes | Number of scenes per episode | Number of valid channels |
 |  ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| s000  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 5 ms | 200 | 10 | 41K |
+| s000  | Rosslyn | 60GHz | 10 Mobile | 100 ms | 116 | 50 | 41K |
 | s001  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 5 ms | 200 | 10 | 20K |
 | s002 | Rosslyn | 2.8; 60 GHz | 10 Fixed | 3 s | 1800 | 1 | 18K |
 | s003  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 1 ms | 200 | 10 | 20K |
