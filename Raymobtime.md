@@ -50,7 +50,7 @@ The positions of the receivers only change between the scenes/episodes, in mobil
 
 | Dataset name | 3D scenario | Frequency | Number of receivers and type |  Sampling interval (time between scenes) | Number of episodes | Number of scenes per episode | Number of valid channels |
 |  ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| s008  | Rosslyn | 60GHz | 10 mobile | 0.1 s | 2085 | 1 | 20K |
+| s008  | Rosslyn | 60GHz | 10 mobile | 0.1 s | 2086 | 1 | 20K |
 
 Fixed receivers are placed on top of buildings or mounted on buildings’ walls; they do not have mobility.
 
