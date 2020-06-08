@@ -32,7 +32,7 @@ The positions of the receivers only change between the scenes/episodes in mobile
 
 # Structure of the Raymobtime datasets
 
-# Ray-Traicing Data
+### Ray-Traicing Data
 
 **File Name Format**: ray_tracing_data_"**simulation ID**"_carrier"**Frequency**"
  
@@ -46,7 +46,7 @@ Example: ray_tracing_data_s008_carrier60GHz
 
 **OBS 2:** If the file has "**with_angle**" at the end of the name, the last parameter will always be the angle orientation of RX, based on the user's movement orientation. The angle value is in reference to the Y axis.
 
-# Lidar data
+### Lidar data
 
 **File Name Format**: lidar_data_"**simulation ID**"
  
@@ -56,7 +56,7 @@ Example: lidar_data_s008
 |---|---|---|
 | NPZ | 4D structure<br>[Max number of TX/RX pairs in episode, PCD(X, Y, Z)] | PCD(X, Y, Z) - Uniform quantized representation|
 
-# Beam data
+### Beam data
 
 **File Name Format**: beam_data_"**simulation ID**"
  
@@ -66,7 +66,7 @@ Example: beam_data_s008
 |---|---|---|
 | NPZ | 3D structure<br>[Valids channels, Tx Codebook, Rx Codebook] | Describe codebook |
 
-# Matrix channel data
+### Matrix channel data
 
 **File Name Format**: matrix_channel_data_"**simulation ID**"
  
@@ -76,7 +76,7 @@ Example: matrix_channel_data_s008
 |---|---|---|
 | NPZ | 4D structure<br>[Number of channels, Number of antennas in the receiver(Nr), Number of antennas in the Transmiter(Nt), Number of subcarriers in wideband channel model (Nc)] | For default, we provide the MIMO channel with these parameters: Nr(8), Nt(8), Nc(1), in spatial domain, using ULA model  |
 
-# Image data
+### Image data
 
 **File Name Format**: image_data_"**simulation ID**"
  
@@ -86,7 +86,7 @@ Example: image_data_s008
 |---|---|---|
 | PNG | RGB images, Size(1280X720) | Images provides by 3 cameras placed in the base station, with 60º angulation |
 
-# Gps user info data
+### GPS user info data
 
 **File Name Format**:  CoordVehiclesRxPerScene_"**simulation ID**"
  
