@@ -84,7 +84,7 @@ Example: image_data_s008
 
 | Archive type | Archive format	| Details |
 |---|---|---|
-| PNG | RGB images, Size(12x12) | Images provides by 3 cameras placed in the base station, with 60º angulation |
+| PNG | RGB images, Size(1280X720) | Images provides by 3 cameras placed in the base station, with 60º angulation |
 
 # Gps user info data
 
