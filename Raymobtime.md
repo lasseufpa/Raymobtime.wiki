@@ -28,7 +28,7 @@ The placement procedure of the objects(vehicles or pedestrians) in simulations f
 
 ![scenes and episodes organization](https://github.com/lasseufpa/Raymobtime/blob/master/documentation/scenes_and_episodes.png)
 
-The positions of the receivers only change between the scenes/episodes in mobile-type simulations. In fixed-type simulations, only the objects positions change. All mobility is based on SUMO simulation parameters (speed, acceleration, deceleration, ...).
+The positions of the receivers only change between the scenes/episodes in mobile-type simulations. In fixed-type simulations, only the objects positions change. All mobility is based on SUMO simulation parameters (speed, acceleration, ...).
 
 # Structure of the Raymobtime datasets
 
@@ -54,7 +54,7 @@ Example: lidar_data_s008
 
 | Archive type | Archive format	| Details |
 |---|---|---|
-| NPZ | 4D structure<br>[Max number of TX/RX pairs in episode, PCD(X, Y, Z)] | Describe pcd quantization |
+| NPZ | 4D structure<br>[Max number of TX/RX pairs in episode, PCD(X, Y, Z)] | PCD(X, Y, Z) - Uniform quantized representation|
 
 # Beam data
 
