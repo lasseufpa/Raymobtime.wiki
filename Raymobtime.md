@@ -1,4 +1,6 @@
-Welcome to the Raymobtime wiki!
+# Welcome to the Raymobtime wiki!
+
+Work in progress
 
 [Raymobtime](https://www.lasse.ufpa.br/raymobtime/) is a collection of ray-tracing datasets for wireless communications, that can be accessed [here](https://nextcloud.lasseufpa.org/s/7FrX2883E4yorbB). It considers scenarios with mobility and time evolution, for consistency over time, frequency and space. We have used Remcom’s Wireless Insite for ray-tracing and the open source Simulator of Urban Mobility (SUMO) for mobility simulation (of vehicles, pedestrians, drones, etc). We also use Cadmapper and Open Street Map to simplify importing realistic outdoor scenarios. For more details, please check our [publications](https://www.lasse.ufpa.br/raymobtime/).
 
@@ -20,18 +22,80 @@ After generated the base scenarios files, and write their path in file "config.p
 
 ![5GM data generation process](https://github.com/lasseufpa/Raymobtime/blob/master/documentation/flowchart.png)
 
+# Scenes and Episodes
 
-The placement procedure of the objects(vehicles or pedestrians) in simulations files, it’s organized in episodes and scenes, as shown in Figure 2, where the episodes was made by scenes. The scenes have a configurable sampling interval, to give the momentum of mobility, and the episodes have a bigger time between them, so there will be larger changes in simulation, and will have more diversity in the environment, the episodes don’t have a direct relation between each other. After the placement, the simulation runs.
+The placement procedure of the objects(vehicles or pedestrians) in simulations files, it’s organized in episodes and scenes, as shown in Figure 2, where the episodes was made by scenes. At the beginning of the episodes, receivers are positioned in selected cars, who will be the users until the end of the episode. The scenes have a configurable sampling interval, to give the momentum of mobility, and the episodes have a bigger time between them, so there will be larger changes in simulation, until new users are selected to which the receivers will be placed, and will have more diversity in the environment, the episodes don’t have a direct relation between each other. After the placement, the simulation runs.
 
 ![scenes and episodes organization](https://github.com/lasseufpa/Raymobtime/blob/master/documentation/scenes_and_episodes.png)
 
-The positions of the receivers only change between the scenes/episodes, in mobile-type simulations. In fixed-type simulations, only the objects positions change.
+The positions of the receivers only change between the scenes/episodes in mobile-type simulations. In fixed-type simulations, only the objects positions change. All mobility is based on SUMO simulation parameters (speed, acceleration, deceleration, ...).
 
 # Structure of the Raymobtime datasets
+
+# Ray-Traicing Data
+
+**File Name Format**: ray_tracing_data_"**simulation ID**"_carrier"**Frequency**"
+ 
+Example: ray_tracing_data_s008_carrier60GHz
 
 | Archive type | Archive format	| Order of path parameters |
 |---|---|---|
 | HDF5 | 4D structure<br>[number of scenes, number of TX RX pairs, maximum number of rays (paths), number of storage path parameters] | 1. Received power (dBm)<br>2. Time of arrival (seconds)<br>3. Elevation angle of departure (degrees)<br>4. Azimuth angle of departure (degrees)<br>5. Elevation angle of arrival (degrees)<br>6. Azimuth angle of arrival (degrees)<br>7. Flag ‘1’ for a line of sight ray, and ‘0’ for non line of sight<br>8. Ray phase (degrees) |
+
+**OBS 1:** Ray phase ONLY avaliable in simulations of Wireless Insite 3.3 Version or superior.
+
+**OBS 2:** If the file has "**with_angle**" at the end of the name, the last parameter will always be the angle orientation of RX, based on the user's movement orientation. The angle value is in reference to the Y axis.
+
+# Lidar data
+
+**File Name Format**: lidar_data_"**simulation ID**"
+ 
+Example: lidar_data_s008
+
+| Archive type | Archive format	| Details |
+|---|---|---|
+| NPZ | 4D structure<br>[Max number of TX/RX pairs in episode, PCD [X, Y, Z]] | Describe pcd quantization |
+
+# Beam data
+
+**File Name Format**: beam_data_"**simulation ID**"
+ 
+Example: beam_data_s008
+
+| Archive type | Archive format	| Details |
+|---|---|---|
+| NPZ | 3D structure<br>[Valids channels, Tx Codebook, Rx Codebook] | Describe codebook |
+
+# Matrix channel data
+
+**File Name Format**: matrix_channel_data_"**simulation ID**"
+ 
+Example: matrix_channel_data_s008
+
+| Archive type | Archive format	| Details |
+|---|---|---|
+| NPZ | 4D structure<br>[Number of channels, Number of antennas in the receiver(Nr), Number of antennas in the Transmiter(Nt), Number of subcarriers in wideband channel model (Nc)] | For default, we provide the MIMO channel with these parameters: Nr(8), Nt(8), Nc(1), in spatial domain, using ULA model  |
+
+# Image data
+
+**File Name Format**: image_data_"**simulation ID**"
+ 
+Example: image_data_s008
+
+| Archive type | Archive format	| Details |
+|---|---|---|
+| PNG | RGB images, Size(12x12) | Images provides by 3 cameras placed in the base station, with 60º angulation |
+
+# Gps user info data
+
+**File Name Format**:  CoordVehiclesRxPerScene_"**simulation ID**"
+ 
+Example: CoordVehiclesRxPerScene_s008
+
+| Archive type | Archive format	| Details |
+|---|---|---|
+| CSV | 9 columns<br>[Val,EpisodeID,SceneID,VehicleArrayID,VehicleName,x,y,z,LOS] | 1. Val(Channel Valid[V] or Invalid[I])<br> 2. EpisodeID(Int)<br> 3. SceneID(Int)<br> 4. VehicleArrayID(Number of the Rx in the Vehicle)<br>5. VehicleName(Example: flow1.2)<br>6. X(Float - Coordinate )<br>7.Y(Float - Coordinate)<br>8. Z(Float - Coordinate)<br>9. LOS ( Line of Sight - True(1), False(0) |
+
 
 # Available Only Ray-Tracing datasets
 
@@ -44,17 +108,18 @@ The positions of the receivers only change between the scenes/episodes, in mobil
 | s004  | Rosslyn | 60 GHz | 10 Mobile | 1 sec | 5000 | 1 | 35K |
 | s005  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 10 ms | 125 | 80 | 100K |
 | s006  | Rosslyn | 28; 60 GHz | 10 Fixed | 1 ms | 200 | 10 | 20K |
-| s007  | Beijing | 2.8; 60 GHz | 10 Mobile| 1 s | 50 | 40 | 15K |
 
 # Available Ray-Tracing with LIDAR datasets
 
 | Dataset name | 3D scenario | Frequency | Number of receivers and type |  Sampling interval (time between scenes) | Number of episodes | Number of scenes per episode | Number of valid channels |
 |  ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| s008  | Rosslyn | 60GHz | 10 mobile | 0.1 s | 2086 | 1 | 20K |
+| s007  | Beijing | 2.8; 60 GHz | 10 Mobile| 1 s | 50 | 40 | 15K |
+| s008  | Rosslyn | 60GHz | 10 mobile | 0.1 s | 2086 | 1 | 11K |
+| s009  | Rosslyn | 60GHz | 10 mobile | 0.5 s | 2086 | 42 | 27K |
 
 Fixed receivers are placed on top of buildings or mounted on buildings’ walls; they do not have mobility.
 
-Mobile receivers were placed on top of vehicles that are moving around the scene. Eventually, there will be invalid channels because those receivers lost connection with the fixed transmitter.
+Mobile receivers were placed on top of vehicles that are moving around the scene. Eventually, there will be invalid channels because those receivers left the analysis area.
 
 # Position of fixed receivers
 
@@ -129,6 +194,14 @@ Insite version: 3.2
 Max number of rays: 100
 Difuse scatering: Yes
 Lidar data: Yes
+
+s009:
+60GHz
+Insite version: 3.3
+Max number of rays: 100
+Difuse scatering: Yes
+Lidar data: Yes
+
 
 
 
