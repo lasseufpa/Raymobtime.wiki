@@ -114,8 +114,8 @@ Example: CoordVehiclesRxPerScene_s008
 | Dataset name | 3D scenario | Frequency | Number of receivers and type |  Time between scenes | Time between episodes | Number of episodes | Number of scenes per episode | Number of valid channels |
 |  ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | s007  | Beijing | 2.8; 60 GHz | 10 Mobile| 1 s | 5 s | 50 | 40 | 15K |
-| s008  | Rosslyn | 60GHz | 10 mobile | 0.1 s | 30 s | 2086 | 1 | 11K |
-| s009  | Rosslyn | 60GHz | 10 mobile | 0.5 s | 10.5 s | 2086 | 42 | 27K |
+| s008  | Rosslyn | 60GHz | 10 Mobile | 0.1 s | 30 s | 2086 | 1 | 11K |
+| s009  | Rosslyn | 60GHz | 10 Mobile | 0.5 s | 10.5 s | 2086 | 42 | 27K |
 
 Fixed receivers are placed on top of buildings or mounted on buildings’ walls; they do not have mobility.
 
