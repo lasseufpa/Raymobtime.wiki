@@ -94,7 +94,7 @@ Example: CoordVehiclesRxPerScene_s008
 
 | Archive type | Archive format	| Details |
 |---|---|---|
-| CSV | 9 columns<br>[Val,EpisodeID,SceneID,VehicleArrayID,VehicleName,x,y,z,LOS] | 1. Val(Channel Valid[V] or Invalid[I])<br> 2. EpisodeID(Int)<br> 3. SceneID(Int)<br> 4. VehicleArrayID(Number of the Rx in the Vehicle)<br>5. VehicleName(Example: flow1.2)<br>6. X(Float - Coordinate )<br>7.Y(Float - Coordinate)<br>8. Z(Float - Coordinate)<br>9. LOS ( Line of Sight - True(1), False(0) |
+| CSV | 9 columns<br>[Val,EpisodeID,SceneID,VehicleArrayID,VehicleName,x,y,z,LOS] | 1. Val(Channel Valid[V] or Invalid[I])<br> 2. EpisodeID(Int)<br> 3.SceneID(Int)<br> 4.VehicleArrayID(Number of the Rx in the Vehicle)<br>5. VehicleName(Example: flow1.2)<br>6.X(Float - Coordinate )<br>7.Y(Float - Coordinate)<br>8.Z(Float - Coordinate)<br>9.LOS ( Line of Sight - True(1), False(0) |
 
 
 # Available Only Ray-Tracing datasets
