@@ -99,13 +99,13 @@ Example: CoordVehiclesRxPerScene_s008
 
 # Available Only Ray-Tracing datasets
 
-| Dataset name | 3D scenario | Frequency | Number of receivers and type | Time between scenes | Time between scenes | Number of episodes | Number of scenes per episode | Number of valid channels |
+| Dataset name | 3D scenario | Frequency | Number of receivers and type | Time between scenes | Time between epsiodes | Number of episodes | Number of scenes per episode | Number of valid channels |
 |  ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- |
 | s000  | Rosslyn | 60GHz | 10 Mobile | 100 ms | 30 s | 116 | 50 | 41K |
 | s001  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 5 ms | 37 s | 200 | 10 | 20K |
 | s002 | Rosslyn | 2.8; 60 GHz | 10 Fixed | 1 s | 3 s | 1800 | 1 | 18K |
 | s003  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 1 ms | 35 s | 200 | 10 | 20K |
-| s004  | Rosslyn | 60 GHz | 10 Mobile | 1 sec | 30 s | 5000 | 1 | 35K |
+| s004  | Rosslyn | 60 GHz | 10 Mobile | 1 s | 30 s | 5000 | 1 | 35K |
 | s005  | Rosslyn | 2.8; 5 GHz | 10 Fixed | 10 ms | 35 s | 125 | 80 | 100K |
 | s006  | Rosslyn | 28; 60 GHz | 10 Fixed | 1 ms | 35 s | 200 | 10 | 20K |
 
