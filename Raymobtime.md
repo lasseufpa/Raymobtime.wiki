@@ -54,7 +54,7 @@ Example: lidar_data_s008
 
 | Archive type | Archive format	| Details |
 |---|---|---|
-| NPZ | 4D structure<br>[Max number of TX/RX pairs in episode, PCD [X, Y, Z]] | Describe pcd quantization |
+| NPZ | 4D structure<br>[Max number of TX/RX pairs in episode, PCD(X, Y, Z)] | Describe pcd quantization |
 
 # Beam data
 
