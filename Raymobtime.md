@@ -1,9 +1,6 @@
 # Welcome to the Raymobtime dataset description!
 
-Work in progress
-
 [Raymobtime](https://www.lasse.ufpa.br/raymobtime/) is a collection of ray-tracing datasets for wireless communications, that can be accessed [here](https://nextcloud.lasseufpa.org/s/7FrX2883E4yorbB). It considers scenarios with mobility and time evolution, for consistency over time, frequency and space. We have used Remcom’s Wireless Insite for ray-tracing and the open source Simulator of Urban Mobility (SUMO) for mobility simulation (of vehicles, pedestrians, drones, etc). We also use Cadmapper and Open Street Map to simplify importing realistic outdoor scenarios. For more details, please check our [publications](https://www.lasse.ufpa.br/raymobtime/).
-
 
 ### In order to use the Raymobtime datasets/codes or any (modified) part of them, please cite this paper:
 
@@ -15,19 +12,21 @@ A. Klautau, N. González-Prelcic and R. W. Heath, “LIDAR Data for Deep Learnin
 
 # Methodology
 
-In order to create realistic datasets it was adopted a simulation methodology that uses a traffic simulator and ray-tracing (RT) in mmWave communications [1]. The 3D scenario is exported from Cadmapper [2], and imported to Wirelles InSite [3]. The traffic simulation is made using SUMO [4], combining the information from the Cadmapper 3D model and location of streets from OpenStreetMaps [5].
+Raymobtime is a simulation methodology developed to create realistic datasets for communication systems, especially millimeter (mmWave) MIMO systems, which uses a traffic simulator and ray-tracing (RT) [1]. The 3D scenario is exported from Cadmapper [2], and imported to Wirelles InSite [3]. The traffic simulation is made using SUMO [4], combining the information from the Cadmapper 3D model and location of streets from OpenStreetMaps [5].
 
-After the so-called "base" scenarios files are generated with the static objects that composed the 3D scene, the mobile objects are continuously re-positioned for each scene (over time). All the files and their path are informed to the orchestrator Python code in file "config.py". The process of simulation executed according to the loop of the flowchart below.
+After the so-called "base" scenarios files are generated with the static objects that compose the 3D scene, the mobile objects are continuously re-positioned for each scene, over the duration of an episode. All the files and their path are informed to the orchestrator Python code in file "config.py". The process of simulation executed according to the loop of the flowchart below.
 
 ![5GM data generation process](https://github.com/lasseufpa/Raymobtime/blob/master/documentation/flowchart.png)
 
 # Scenes and Episodes
 
-The placement procedure of the mobile objects (vehicles, pedestrians, drones, etc.) in simulations is organized in episodes and scenes, as shown in Figure 2. An episode is composed by scenes ("snapshots"). At the beginning of the episodes, receivers are positioned in selected cars, who will be the users until the end of the episode. The scenes have a configurable sampling interval, to give the momentum of mobility, and the episodes have a bigger time between them, so there will be larger changes in simulation, until new users are selected to which the receivers will be placed, and will have more diversity in the environment, the episodes don’t have a direct relation between each other. After the placement, the simulation runs.
+To organize the placement procedure of the mobile objects (vehicles, pedestrians, drones, etc.) in simulations, Raymobtime uses the concepts of "episodes" and "scenes", as shown in Figure 2. An episode is composed by sequential scenes ("snapshots"). At the beginning of an episode, the given number (say 10) of receivers are associated (positioned) to randomly selected cars (when the receivers are on top of vehicles), drones or fixed buildings (when we simulate fixed wireless systems), etc. These individual receivers play the role of user equipment and receive a number that identifies them until the end of the episode, even if they change position. In other words, within an episode, receiver 3 will be always the same vehicle or building. But at the end of the episode, a new random selection takes place, and the receivers will be different from the ones in the previous episode. 
+
+Over the duration of an episode, the scenes are extracted by periodic sampling based on the specified sampling interval Ts (say, Ts = 0.1 seconds). The smaller Ts, the more similar are consecutive scenes within an episode and, consequently, the more correlated are the communication channels of a given receiver along with the scenes (over the discretized time imposed by Ts). But when a new episode starts, if the receivers are mobile users, then the channel of a given receiver (say receiver 3) is potentially very different from the receiver with the same number in the previous episode. In other words, in datasets "mobile-type", the vehicle corresponding to receiver 3 will change every episode, but not along the scenes within an episode. If the receivers are in fixed positions ("fixed-type"), then their position is the same over all episodes (in this case, receiver 3 will be in a fixed position for all episodes and scenes). We use different episodes to give to have more diverse situations, and we use Ts to control the time scale of the simulation, and enable investigating algorithms such as MIMO channel tracking.
+
+All mobility is based on SUMO simulation parameters (speed, acceleration, ...).
 
 ![scenes and episodes organization](https://github.com/lasseufpa/Raymobtime/blob/master/documentation/scenes_and_episodes.png)
-
-The positions of the receivers only change between the scenes/episodes in mobile-type simulations. In fixed-type simulations, only the objects positions change. All mobility is based on SUMO simulation parameters (speed, acceleration, ...).
 
 # Structure of the Raymobtime datasets
 
