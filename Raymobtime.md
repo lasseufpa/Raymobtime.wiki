@@ -15,16 +15,15 @@ A. Klautau, N. González-Prelcic and R. W. Heath, “LIDAR Data for Deep Learnin
 
 # Methodology
 
-In order to create realistic datasets it was adopted a simulation methodology that uses a traffic simulator and RT in mmWave communications[1]. The 3D scenario is export from Cadmapper[2] database, and import to Wirelles InSite[3]. The traffic simulation is made using SUMO[4], creating a equivalent simulation exported from cadmapper, for this it's used the database avaliable in OpenStreetMaps [5].
+In order to create realistic datasets it was adopted a simulation methodology that uses a traffic simulator and ray-tracing (RT) in mmWave communications [1]. The 3D scenario is exported from Cadmapper [2], and imported to Wirelles InSite [3]. The traffic simulation is made using SUMO [4], combining the information from the Cadmapper 3D model and location of streets from OpenStreetMaps [5].
 
-After generated the base scenarios files, and write their path in file "config.py", the process of simulation is made by the flowchart
-
+After the so-called "base" scenarios files are generated with the static objects that composed the 3D scene, the mobile objects are continuously re-positioned for each scene (over time). All the files and their path are informed to the orchestrator Python code in file "config.py". The process of simulation executed according to the loop of the flowchart below.
 
 ![5GM data generation process](https://github.com/lasseufpa/Raymobtime/blob/master/documentation/flowchart.png)
 
 # Scenes and Episodes
 
-The placement procedure of the objects(vehicles or pedestrians) in simulations files, it’s organized in episodes and scenes, as shown in Figure 2, where the episodes was made by scenes. At the beginning of the episodes, receivers are positioned in selected cars, who will be the users until the end of the episode. The scenes have a configurable sampling interval, to give the momentum of mobility, and the episodes have a bigger time between them, so there will be larger changes in simulation, until new users are selected to which the receivers will be placed, and will have more diversity in the environment, the episodes don’t have a direct relation between each other. After the placement, the simulation runs.
+The placement procedure of the mobile objects (vehicles, pedestrians, drones, etc.) in simulations is organized in episodes and scenes, as shown in Figure 2. An episode is composed by scenes ("snapshots"). At the beginning of the episodes, receivers are positioned in selected cars, who will be the users until the end of the episode. The scenes have a configurable sampling interval, to give the momentum of mobility, and the episodes have a bigger time between them, so there will be larger changes in simulation, until new users are selected to which the receivers will be placed, and will have more diversity in the environment, the episodes don’t have a direct relation between each other. After the placement, the simulation runs.
 
 ![scenes and episodes organization](https://github.com/lasseufpa/Raymobtime/blob/master/documentation/scenes_and_episodes.png)
 
@@ -32,7 +31,7 @@ The positions of the receivers only change between the scenes/episodes in mobile
 
 # Structure of the Raymobtime datasets
 
-### Ray-Traicing Data
+### Ray-Tracing Data
 
 **File Name Format**: ray_tracing_data_"**simulation ID**"_carrier"**Frequency**"
  
