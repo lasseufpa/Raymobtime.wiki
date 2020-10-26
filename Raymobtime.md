@@ -116,7 +116,7 @@ Example: CoordVehiclesRxPerScene_s008
 |  ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | s007  | Beijing | 2.8; 60 GHz | 10 Mobile| 1 s | 5 s | 50 | 40 | 15K |
 | s008  | Rosslyn | 60GHz | 10 Mobile | 0.1 s | 30 s | 2086 | 1 | 11K |
-| s009  | Rosslyn | 60GHz | 10 Mobile | 0.5 s | 10.5 s | 2086 | 42 | 27K |
+| s009  | Rosslyn | 60GHz | 10 Mobile | 0.1 s | 30 s | 2000 | 1 | 10K |
 
 # Position of fixed receivers
 
