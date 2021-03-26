@@ -118,6 +118,9 @@ Example: CoordVehiclesRxPerScene_s008
 | s008  | Rosslyn | 60GHz | 10 Mobile | 0.1 s | 30 s | 2086 | 1 | 11K |
 | s009  | Rosslyn | 60GHz | 10 Mobile | 0.1 s | 30 s | 2000 | 1 | 10K |
 
+# Position of transmitters
+The position (x,y,z) of the base station (the transmitter Tx for downlink) are (746.0, 560.0, 4.0) for the Rosslyn datasets and (244.311744, 316.4967839, 10) for Beijing, respectively.
+
 # Position of fixed receivers
 
 ![Rosslyn](https://github.com/lasseufpa/Raymobtime/blob/master/documentation/rosslyn.png)
