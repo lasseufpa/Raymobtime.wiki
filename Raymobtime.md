@@ -204,12 +204,14 @@ Lidar data: Yes
 
 # References
 
-1. Oliveira, A., Dias, M. Trindade, I. Klautau, A. "Ray-Tracing 5G Channels from Scenarios with Mobility Control of Vehicles and Pedestrians." XXXVII Simpósio brasileiro de telecomunicações e processamento de sinais. SBRT, 2019.
+1. A. Klautau, P. Batista, N. Gonzalez-Prelcic, Y. Wang and R. W. Heath, [“5G MIMO Data for Machine Learning: Application to Beam-Selection using Deep Learning”](https://ieeexplore.ieee.org/document/8503086). ITA, 2018.
 
-2. BRANDON, Liu. Cadmapper: Transform data to CAD files. [S. l.], 2013. Available: https://cadmapper.com/. Accessed on: 8 nov. 2019.
+2. Oliveira, A., Dias, M. Trindade, I. Klautau, A. "Ray-Tracing 5G Channels from Scenarios with Mobility Control of Vehicles and Pedestrians." XXXVII Simpósio brasileiro de telecomunicações e processamento de sinais. SBRT, 2019.
 
-3. REMCOM. Wireless InSite: Electromagnetic Simulation Software. [S. l.], 2019. Available: https://www.remcom.com/. 
+3. Brandon, Liu. Cadmapper: Transform data to CAD files. [S. l.], 2013. Available: https://cadmapper.com/. Accessed on: 8 nov. 2019.
 
-4. Daniel Krajzewicz, Jakob Erdmann, Michael Behrisch, and Laura Bieker. Recent Development and Applications of SUMO - Simulation of Urban MObility. International Journal On Advances in Systems and Measurements, 5 (3&4):128-138, December 2012.
+4. REMCOM. Wireless InSite: Electromagnetic Simulation Software. [S. l.], 2019. Available: https://www.remcom.com/. 
+
+5. Daniel Krajzewicz, Jakob Erdmann, Michael Behrisch, and Laura Bieker. Recent Development and Applications of SUMO - Simulation of Urban MObility. International Journal On Advances in Systems and Measurements, 5 (3&4):128-138, December 2012.
 
 5. OPENSTREETMAPS: Open source world map. [S. l.], 2004. Available: https://www.openstreetmap.org/.  Accessed on: 08/11/2019
