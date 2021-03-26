@@ -12,7 +12,7 @@ A. Klautau, N. González-Prelcic and R. W. Heath, “LIDAR Data for Deep Learnin
 
 # Methodology
 
-Raymobtime is a simulation methodology developed to create realistic datasets for communication systems, especially millimeter (mmWave) MIMO systems, which uses a traffic simulator and ray-tracing (RT) [1]. The 3D scenario is exported from Cadmapper [2], and imported to Wirelles InSite [3]. The traffic simulation is made using SUMO [4], combining the information from the Cadmapper 3D model and location of streets from OpenStreetMaps [5].
+Raymobtime is a simulation methodology developed to create realistic datasets for communication systems, especially millimeter (mmWave) MIMO systems, which uses a traffic simulator and ray-tracing (RT) [1,2]. The 3D scenario is exported from Cadmapper [3], and imported to Wirelles InSite [4]. The traffic simulation is made using SUMO [5], combining the information from the Cadmapper 3D model and location of streets from OpenStreetMaps [6].
 
 After the so-called "base" scenarios files are generated with the static objects that compose the 3D scene, the mobile objects are continuously re-positioned for each scene, over the duration of an episode. All the files and their path are informed to the orchestrator Python code in file "config.py". The process of simulation executed according to the loop of the flowchart below.
 
