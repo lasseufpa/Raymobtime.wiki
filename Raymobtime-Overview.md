@@ -13,12 +13,10 @@ The main simulation parameters, enabled modules, scenario paths, input files, an
 Raymobtime coordinates the execution of several simulation and data-processing stages:
 
 <p align="center">
-  <img src="https://github.com/lasseufpa/Raymobtime/assets/readme_images/RMT_Workflow.png"
-       alt="Raymobtime workflow"
+  <img src="https://raw.githubusercontent.com/lasseufpa/Raymobtime/master/assets/readme_images/RMT_Workflow.png" 
+       alt="Raymobtime Workflow" 
        width="100%">
 </p>
-
-![RMT_Workflow](https://github.com/lasseufpa/Raymobtime/assets/readme_images/RMT_Workflow.png)
 
 <p align="center">
   <em>Overview of the Raymobtime dataset-generation workflow.</em>
@@ -51,7 +49,7 @@ The repository root contains the files required to configure, install, and distr
 A simplified representation of the Raymobtime project structure is shown below:
 
 <p align="center">
-  <img src="assets/readme_images/RMT_Structure.png"
+  <img src="https://raw.githubusercontent.com/lasseufpa/Raymobtime/master/assets/readme_images/RMT_Structure.png"
        alt="Raymobtime project structure"
        width="75%">
 </p>
@@ -85,7 +83,7 @@ Scenes are periodically extracted from the mobility simulation according to a sa
 This temporal organization enables Raymobtime to generate datasets suitable for applications that depend on channel evolution, including beam tracking, channel prediction, mobility-aware communication, and MIMO channel tracking.
 
 <p align="center">
-  <img src="assets/readme_images/Scene_Episodes.png"
+  <img src="https://raw.githubusercontent.com/lasseufpa/Raymobtime/master/assets/readme_images/Scene_Episodes.png"
        alt="Raymobtime Structure"
        width="60%">
 </p>
